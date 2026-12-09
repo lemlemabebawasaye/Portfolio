@@ -1,426 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lemlem Abebaw Asaye, Ph.D. | Pipeline Safety Research</title>
-  <meta name="author" content="Lemlem Abebaw Asaye">
-  <meta name="description" content="Civil engineer and pipeline safety researcher. Spatial analysis, recurrent-event survival modeling, and explainable machine learning for U.S. pipeline incident records.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy-900: #0b1d2e;
-      --navy-800: #11293f;
-      --navy-700: #183650;
-      --ink: #1d2733;
-      --muted: #5d6877;
-      --line: #e6e1d8;
-      --cream: #faf7f1;
-      --paper: #ffffff;
-      --amber: #d98a2b;
-      --amber-dark: #b66d17;
-      --amber-soft: #fcf1e3;
-      --max: 1100px;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(11, 29, 46, 0.08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.68;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--navy-700); text-decoration: none; transition: color .15s ease; }
-    a:hover { color: var(--amber-dark); }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-
-    /* ---------- Navigation ---------- */
-    nav {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 29, 46, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    nav .brand { color: #fff; font-weight: 600; letter-spacing: .2px; display: flex; align-items: center; gap: 10px; }
-    nav .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(217,138,43,.2); }
-    nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
-    nav ul a { color: rgba(255,255,255,0.72); font-size: 14.5px; font-weight: 500; }
-    nav ul a:hover { color: #fff; }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      background: radial-gradient(1200px 500px at 85% -10%, #1f4466 0%, transparent 60%),
-                  linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
-      color: #fff;
-      padding: 88px 0 140px;
-      overflow: hidden;
-    }
-    .hero svg.network { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .16; pointer-events: none; }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: 250px 1fr; gap: 56px; align-items: center; }
-    .photo-ring {
-      width: 250px; height: 250px; border-radius: 50%;
-      padding: 6px; background: conic-gradient(var(--amber), #f2c48b, var(--amber));
-      box-shadow: 0 20px 50px rgba(0,0,0,.35);
-    }
-    .photo-ring img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center;
-      border: 5px solid var(--navy-800); display: block; background: var(--navy-700);
-    }
-    .eyebrow {
-      display: inline-block; font-size: 12.5px; letter-spacing: 1.6px; text-transform: uppercase;
-      color: #f2c48b; font-weight: 600; margin-bottom: 14px;
-    }
-    .hero h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 52px; line-height: 1.05; margin: 0 0 12px; letter-spacing: -.5px; }
-    .hero .role { font-size: 19px; color: #f2c48b; font-weight: 500; margin: 0 0 18px; }
-    .hero p.lead { color: rgba(255,255,255,0.84); margin: 0 0 26px; max-width: 660px; font-size: 16.5px; }
-    .hero p.lead a { color: #fff; border-bottom: 1px solid rgba(242,196,139,.6); }
-    .hero p.lead a:hover { color: #f2c48b; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
-      border: 1px solid rgba(255,255,255,.25); color: #fff; background: rgba(255,255,255,.04);
-      transition: all .15s ease;
-    }
-    .btn:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.5); }
-    .btn.primary { background: var(--amber); border-color: var(--amber); color: var(--navy-900); }
-    .btn.primary:hover { background: #e9a14b; border-color: #e9a14b; color: var(--navy-900); }
-    .email-note { font-size: 13.5px; color: rgba(255,255,255,.55); margin-top: 14px; }
-
-    /* ---------- Stats strip ---------- */
-    .stats { position: relative; z-index: 5; margin-top: -78px; }
-    .stats .panel {
-      background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow);
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
-    }
-    .stat { padding: 26px 30px; border-left: 1px solid var(--line); }
-    .stat:first-child { border-left: none; }
-    .stat .num { font-family: "Fraunces", Georgia, serif; font-size: 32px; font-weight: 600; color: var(--navy-800); line-height: 1.1; }
-    .stat .label { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
-
-    /* ---------- Sections ---------- */
-    section { padding: 88px 0; scroll-margin-top: 64px; }
-    section.cream { background: var(--cream); }
-    .section-head { margin-bottom: 36px; }
-    .kicker { font-size: 12.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--amber-dark); font-weight: 700; }
-    h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 36px; color: var(--navy-800); margin: 6px 0 0; letter-spacing: -.3px; }
-    h3 { font-size: 17.5px; margin: 0 0 6px; color: var(--ink); line-height: 1.4; }
-    .muted { color: var(--muted); }
-
-    /* Research cards */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px 26px 26px; transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .card::before { content: ""; position: absolute; top: 0; left: 26px; right: 26px; height: 3px; background: var(--amber); border-radius: 0 0 3px 3px; }
-    .card .num { font-family: "Fraunces", Georgia, serif; font-size: 40px; color: var(--amber); font-weight: 600; line-height: 1; }
-    .card .q { font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-
-    /* Timeline */
-    .timeline { position: relative; margin-left: 8px; }
-    .timeline::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-    .t-item { position: relative; padding: 0 0 34px 34px; }
-    .t-item:last-child { padding-bottom: 0; }
-    .t-item::before {
-      content: ""; position: absolute; left: -6px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--paper); border: 3px solid var(--amber);
-    }
-    .t-item .when { font-size: 13.5px; font-weight: 600; color: var(--amber-dark); letter-spacing: .3px; }
-    .t-item .sub { color: var(--muted); font-size: 15px; }
-    .t-item ul { margin: 10px 0 0; padding-left: 18px; }
-    .t-item li { margin: 4px 0; }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
-    .box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-    .box h3 { font-family: "Fraunces", Georgia, serif; font-size: 21px; color: var(--navy-800); margin-bottom: 12px; }
-    .plain { list-style: none; padding: 0; margin: 0; }
-    .plain li { padding: 9px 0; border-top: 1px solid var(--line); }
-    .plain li:first-child { border-top: none; }
-    .plain .yr { color: var(--amber-dark); font-weight: 600; display: inline-block; min-width: 78px; font-size: 14.5px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .chip { font-size: 13.5px; padding: 4px 12px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); color: var(--ink); }
-
-    /* Publications */
-    .featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 48px; }
-    .feat {
-      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-      display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .feat:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .feat img { width: 100%; height: 170px; object-fit: cover; background: var(--cream); border-bottom: 1px solid var(--line); }
-    .feat .body { padding: 20px 22px 22px; }
-    .badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--amber-dark); background: var(--amber-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .pub-title { font-weight: 600; color: var(--navy-800); line-height: 1.45; display: block; }
-    a.pub-title:hover { color: var(--amber-dark); }
-    .authors { font-size: 14.5px; color: var(--muted); margin: 6px 0 2px; }
-    .venue { font-size: 14px; font-style: italic; color: var(--muted); }
-
-    .pub-group-title { font-family: "Fraunces", Georgia, serif; font-size: 22px; color: var(--navy-800); margin: 0 0 8px; padding-bottom: 10px; border-bottom: 2px solid var(--amber); display: inline-block; }
-    .pub-group { margin-bottom: 44px; }
-    .pub { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
-    .pub img { width: 96px; height: 68px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--cream); }
-
-    /* Service (stacked blocks) */
-    #service .service-block + .service-block { margin-top: 2.75rem; }
-    #service .service-role { margin: 0 0 12px; }
-    #service .service-award-photo {
-      display: block; width: calc((100% - 36px) / 2); max-height: 320px; object-fit: cover;
-      border-radius: 12px; margin: 0 0 16px; box-shadow: var(--shadow);
-    }
-    #service h2 { font-size: 30px; margin-bottom: 16px; }
-
-    /* Heritage */
-    .heritage { display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: start; }
-    .heritage figure { margin: 0; }
-    .heritage img { width: 100%; height: 440px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
-    .heritage figcaption { font-size: 13.5px; color: var(--muted); font-style: italic; margin-top: 10px; }
-    .heritage h3 { font-family: "Fraunces", Georgia, serif; font-size: 21px; color: var(--navy-800); margin-top: 18px; }
-    .heritage ul { padding-left: 18px; margin: 8px 0 0; }
-    .heritage li { margin: 5px 0; }
-
-    /* Footer */
-    footer { background: var(--navy-900); color: rgba(255,255,255,.65); padding: 34px 0; font-size: 14px; }
-    footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    footer a { color: rgba(255,255,255,.8); margin-left: 18px; }
-    footer a:hover { color: #f2c48b; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 900px) {
-      nav ul { display: none; }
-      .hero { padding: 60px 0 120px; }
-      .hero .wrap { grid-template-columns: 1fr; text-align: center; gap: 30px; }
-      .photo-ring { margin: 0 auto; width: 200px; height: 200px; }
-      .hero h1 { font-size: 38px; }
-      .links { justify-content: center; }
-      .stats .panel { grid-template-columns: 1fr; }
-      .stat { border-left: none; border-top: 1px solid var(--line); }
-      .stat:first-child { border-top: none; }
-      .cards, .two-col, .featured, .heritage { grid-template-columns: 1fr; }
-      .pub { grid-template-columns: 1fr; }
-      .pub img { display: none; }
-      #service .service-award-photo { width: 100%; }
-      section { padding: 64px 0; }
-      h2 { font-size: 30px; }
-      footer .wrap { justify-content: center; text-align: center; }
-    }
-  </style>
-</head>
-<body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="dot"></span>Lemlem Abebaw Asaye</a>
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#service">Honors &amp; Service</a></li>
-      <li><a href="#heritage">Heritage</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ================= HERO ================= -->
-<header class="hero" id="top">
-  <!-- Decorative pipeline-network pattern -->
-  <svg class="network" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g stroke="#f2c48b" stroke-width="1.4" fill="none">
-      <path d="M-20 420 L180 360 L340 400 L520 300 L700 340 L880 220 L1060 260 L1240 160"/>
-      <path d="M-20 520 L140 480 L300 520 L470 440 L640 470 L820 390 L990 420 L1240 330"/>
-      <path d="M60 120 L220 180 L380 140 L560 210 L740 150 L920 200 L1100 110 L1240 140"/>
-      <path d="M180 360 L220 180"/><path d="M520 300 L560 210"/><path d="M880 220 L920 200"/>
-      <path d="M340 400 L300 520"/><path d="M700 340 L640 470"/><path d="M1060 260 L990 420"/>
-    </g>
-    <g fill="#f2c48b">
-      <circle cx="180" cy="360" r="5"/><circle cx="340" cy="400" r="4"/><circle cx="520" cy="300" r="6"/>
-      <circle cx="700" cy="340" r="4"/><circle cx="880" cy="220" r="6"/><circle cx="1060" cy="260" r="4"/>
-      <circle cx="140" cy="480" r="4"/><circle cx="300" cy="520" r="5"/><circle cx="470" cy="440" r="4"/>
-      <circle cx="640" cy="470" r="5"/><circle cx="820" cy="390" r="4"/><circle cx="990" cy="420" r="6"/>
-      <circle cx="220" cy="180" r="5"/><circle cx="380" cy="140" r="4"/><circle cx="560" cy="210" r="5"/>
-      <circle cx="740" cy="150" r="4"/><circle cx="920" cy="200" r="5"/><circle cx="1100" cy="110" r="4"/>
-    </g>
-  </svg>
-
-  <div class="wrap">
-    <div class="photo-ring"><img src="lemlem.jpg" alt="Lemlem Abebaw Asaye"></div>
-    <div>
-      <span class="eyebrow">Pipeline Safety · Infrastructure Risk · Data Science</span>
-      <h1>Lemlem Abebaw Asaye, Ph.D.</h1>
-      <p class="role">Civil Engineer &amp; Pipeline Safety Researcher</p>
-      <p class="lead">
-        I analyze U.S. pipeline incident records using spatial analysis, recurrent-event survival modeling,
-        and explainable machine learning to identify incident hotspots, estimate the timing of repeat incidents,
-        and predict emergency shutdown durations, supporting risk-based inspection, maintenance, and emergency planning.
-        I earned my Ph.D. in Civil Engineering at North Dakota State University, advised by
-        <a href="https://www.ndsu.edu/ccee/faculty_and_staff/faculty/huang/" target="_blank" rel="noopener">Dr. Ying Huang</a> and
-        <a href="https://et.charlotte.edu/people/chau-le/" target="_blank" rel="noopener">Dr. Chau Le</a>,
-        and I am currently a Transportation Engineer at NV5.
-      </p>
-      <div class="links">
-        <a class="btn primary" href="mailto:lemlemabebawasayegetahun@gmail.com">Email me</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=89G8cNwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/lemlem-abebaw-asaye" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/lemlemabebawasaye/" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="email-note">lemlemabebawasayegetahun [at] gmail [dot] com</p>
-    </div>
-  </div>
-</header>
-
-<!-- ================= STATS ================= -->
-<div class="stats">
-  <div class="wrap">
-    <div class="panel">
-      <div class="stat"><div class="num">18,872</div><div class="label">U.S. pipeline incidents compiled from PHMSA records</div></div>
-      <div class="stat"><div class="num">1970–2025</div><div class="label">Years of national incident records covered</div></div>
-      <div class="stat"><div class="num">3</div><div class="label">Operator decisions: where to inspect, what to maintain, how long to prepare</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= RESEARCH ================= -->
-<section id="research">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Research Focus</div>
-      <h2>Turning incident records into safer pipeline decisions</h2>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="num">01</div>
-        <div class="q">Where to inspect</div>
-        <h3>Incident hotspots</h3>
-        <p>Spatial analysis of pipeline incident concentrations along the network, and the pipeline and operating characteristics associated with them.</p>
-      </div>
-      <div class="card">
-        <div class="num">02</div>
-        <div class="q">What to maintain first</div>
-        <h3>Repeat incidents</h3>
-        <p>Recurrent-event survival modeling of the time between incidents on the same segment, to support maintenance prioritization.</p>
-      </div>
-      <div class="card">
-        <div class="num">03</div>
-        <div class="q">How long to prepare</div>
-        <h3>Shutdown duration</h3>
-        <p>Explainable machine learning to predict emergency shutdown duration categories and the factors that drive them.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJECTS ================= -->
-<section class="cream">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Research Projects</div>
-      <h2>Current and past research</h2>
-    </div>
-    <div class="timeline">
-      <div class="t-item">
-        <div class="when">06/2025 – PRESENT</div>
-        <h3>Independent Pipeline Safety Research</h3>
-        <ul>
-          <li>Compiled a nationwide inventory of 18,872 reported hazardous liquid and natural gas pipeline incidents (1970–2025) from PHMSA records spanning several reporting formats.</li>
-          <li>Assembling pipeline installation and NOAA weather records to test hotspot, repeat-incident, and shutdown-duration methods across U.S. regions.</li>
-          <li>Published the 2026 recurrent-event survival study (Journal of Pipeline Systems Engineering and Practice).</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="when">02/2023 – 06/2025</div>
-        <h3><a href="https://www.aisustein.com/" target="_blank" rel="noopener">AI SUSTEIN: Artificial Intelligence on Sustainable Energy Infrastructure Network</a></h3>
-        <div class="sub">National Science Foundation (Award OIA-2119691) · Graduate Researcher, North Dakota State University</div>
-        <ul>
-          <li>Applied spatial hotspot analysis to identify geographic concentrations of pipeline incidents and examine regional variations in risk.</li>
-          <li>Used survival analysis and recurrent-event modeling to investigate pipeline longevity and incident recurrence.</li>
-          <li>Applied machine learning and explainable AI to predict pipeline emergency shutdown durations.</li>
-        </ul>
-      </div>
-      <div class="t-item">
-        <div class="when">01/2022 – 05/2023</div>
-        <h3>Highway Construction Procurement and Bidding Research</h3>
-        <div class="sub">Graduate Research Assistant, North Dakota State University</div>
-        <ul>
-          <li>Applied pattern mining to historical highway construction bidding records to identify red-flag bidding patterns and potentially irregular procurement behavior.</li>
-          <li>Applied network theory to evaluate contractor competition beyond conventional bidder-count measures.</li>
-          <li>First author and coauthor of two 2024 Journal of Management in Engineering articles, invited following recognition by the 2022 ICCEPM technical committee.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Experience</div>
-      <h2>Professional positions</h2>
-    </div>
-    <div class="timeline">
-      <div class="t-item">
-        <div class="when">06/2025 – PRESENT</div>
-        <h3>Transportation Engineer, NV5</h3>
-        <div class="sub">New York, NY (since 06/2026) · Georgia (06/2025 – 06/2026)</div>
-      </div>
-      <div class="t-item">
-        <div class="when">01/2022 – 06/2025</div>
-        <h3>Graduate Research and Teaching Assistant, North Dakota State University</h3>
-        <div class="sub">Fargo, North Dakota · Teaching support: CME 200, CME 315, CME 380, CME 603, CE 483</div>
-      </div>
-      <div class="t-item">
-        <div class="when">09/2018 – 12/2021</div>
-        <h3>Lecturer, Unity University</h3>
-        <div class="sub">Addis Ababa, Ethiopia · Theory of Structure, Construction Materials, Engineering Drawings</div>
-      </div>
-      <div class="t-item">
-        <div class="when">07/2016 – 12/2021</div>
-        <h3>Transportation Engineer, SEA Construction</h3>
-        <div class="sub">Addis Ababa, Ethiopia</div>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="box">
-        <h3>Education</h3>
-        <ul class="plain">
-          <li>Ph.D. in Civil Engineering, North Dakota State University, USA</li>
-          <li>M.S. in Civil Engineering (Structural Engineering), Ethiopia</li>
-          <li>M.S. in Civil Engineering (Construction Technology and Management), Ethiopia</li>
-          <li>B.S. in Civil Engineering, Ethiopia</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Licensure &amp; Skills</h3>
-        <ul class="plain">
-          <li>Engineer in Training (EIT), Certificate No. EI-41110</li>
-          <li>PE Transportation Exam passed (licensure in progress)</li>
-          <li><strong>Programming</strong>
-            <div class="chips"><span class="chip">Python</span><span class="chip">R</span></div>
-          </li>
-          <li><strong>Engineering &amp; GIS</strong>
-            <div class="chips"><span class="chip">ArcGIS Pro</span><span class="chip">Civil 3D</span><span class="chip">AutoCAD</span><span class="chip">MicroStation</span><span class="chip">OpenRoads Designer</span><span class="chip">AutoTURN</span><span class="chip">SAP2000</span><span class="chip">ETABS</span><span class="chip">Excel</span></div>
-          </li>
-          <li><strong>Project controls</strong>
-            <div class="chips"><span class="chip">Primavera P6</span><span class="chip">Microsoft Project</span></div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PUBLICATIONS ================= -->
 <section id="publications" class="cream">
   <div class="wrap">
@@ -475,7 +52,7 @@
         <img src="images/Buffers.jpg" alt="">
         <div>
           <a class="pub-title" href="https://ascelibrary.org/doi/abs/10.1061/JPSEA2.PSENG-2006" target="_blank" rel="noopener">Identification of High-Risk Zones in Natural Gas Pipeline Networks Using Hotspot Detection and Spatial Analysis</a>
-          <p class="authors">Yasir Mahmood, <strong>Lemlem Asaye</strong>, Nof Yasir, L. Xu, Nita Yodo, Ying Huang</p>
+          <p class="authors">Yasir Mahmood, <strong>Lemlem Asaye</strong>, Nof Yasir, Luyang Xu, Nita Yodo, Ying Huang</p>
           <div class="venue">Journal of Pipeline Systems Engineering and Practice, 2026</div>
         </div>
       </div>
@@ -490,7 +67,7 @@
       <div class="pub">
         <img src="images/Survival.png" alt="">
         <div>
-          <span class="pub-title">Survival Analysis for Pipeline Longevity and Maintenance Optimization</span>
+          <a class="pub-title" href="https://ascelibrary.org/doi/abs/10.1061/9780784486443.020" target="_blank" rel="noopener">Survival Analysis for Pipeline Longevity and Maintenance Optimization</a>
           <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Harun Pirim, Om Prakash Yadav, Tuyen Le</p>
           <div class="venue">ASCE Computing in Civil Engineering 2025</div>
         </div>
@@ -498,7 +75,7 @@
       <div class="pub">
         <img src="images/Region.png" alt="">
         <div>
-          <span class="pub-title">Regional Variations in Pipeline Longevity: Insights from a Spatial and Survival Analysis Approach</span>
+          <a class="pub-title" href="https://www.iaarc.org/publications/csce_crc_2025/regional_variations_in_pipeline_longevity-insights_from_a_spatial_and_survival_analysis_approach.html" target="_blank" rel="noopener">Regional Variations in Pipeline Longevity: Insights from a Spatial and Survival Analysis Approach</a>
           <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, Harun Pirim, Tuyen Le</p>
           <div class="venue">CSCE Construction Specialty &amp; CRC Conference, 2025</div>
         </div>
@@ -527,7 +104,7 @@
       <div class="pub">
         <img src="images/Bid.jpg" alt="">
         <div>
-          <a class="pub-title" href="https://ascelibrary.org/doi/epdf/10.1061/JMENEA.MEENG-5514" target="_blank" rel="noopener">Detecting Red-Flag Bidding Patterns in Low-Bid Procurement for Highway Projects with Pattern Mining</a>
+          <a class="pub-title" href="https://ascelibrary.org/doi/abs/10.1061/JMENEA.MEENG-5514" target="_blank" rel="noopener">Detecting Red-Flag Bidding Patterns in Low-Bid Procurement for Highway Projects with Pattern Mining</a>
           <p class="authors"><strong>Lemlem Asaye</strong>, Muhammad Ali Moriyani, Chau Le, Tuyen Le</p>
           <div class="venue">ASCE Journal of Management in Engineering, 2024</div>
         </div>
@@ -551,7 +128,7 @@
       <div class="pub">
         <img src="images/Pullout.jpg" alt="">
         <div>
-          <span class="pub-title">Role of Coarse Aggregate Sizes in Evaluating the Bond-Slip Mechanism of Reinforced Concrete</span>
+          <a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S0950061824048542" target="_blank" rel="noopener">Role of Coarse Aggregate Sizes in Evaluating the Bond-Slip Mechanism of Reinforced Concrete</a>
           <p class="authors"><strong>Lemlem Asaye</strong>, Wajahat Sammer Ansari, Esayas Gebreyouhannes, Zahoor Hussain, Ahsan Naseem</p>
           <div class="venue">Construction and Building Materials, 2025</div>
         </div>
@@ -567,8 +144,8 @@
       <div class="pub">
         <img src="images/CRC2026.jpg" alt="">
         <div>
-          <a class="pub-title" href="https://cisummit-crc.asce.org/home" target="_blank" rel="noopener">Equity in Transportation Infrastructure Funding: A Geospatial Analysis of Resource Distribution in Charlotte’s Neighborhoods</a>
-          <p class="authors">Chau Le, Tung Le, <strong>Lemlem Abebaw Asaye</strong>, Trung Tran</p>
+          <a class="pub-title" href="https://ascelibrary.org/doi/abs/10.1061/9780784487006.004" target="_blank" rel="noopener">Equity in Transportation Infrastructure Funding: A Geospatial Analysis of Resource Distribution in Charlotte’s Neighborhoods</a>
+          <p class="authors">Tung Le, <strong>Lemlem Abebaw Asaye</strong>, Chau Le, Trung V. Tran</p>
           <div class="venue">Construction Research Congress 2026</div>
         </div>
       </div>
@@ -583,7 +160,7 @@
       <div class="pub">
         <img src="images/Fly.png" alt="">
         <div>
-          <a class="pub-title" href="https://medwelljournals.com/abstract/?doi=jeasci.2020.2977.2989" target="_blank" rel="noopener">Effect of Ambo Stone as Coarse Aggregate and Fly Ash on Concrete Properties</a>
+          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=89G8cNwAAAAJ&amp;citation_for_view=89G8cNwAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener">Effect of Ambo Stone as Coarse Aggregate and Fly Ash on Concrete Properties</a>
           <p class="authors"><strong>Lemlem Abebaw</strong>, P.M. Shanmuga Vadivu</p>
           <div class="venue">Journal of Engineering and Applied Sciences, 2020</div>
         </div>
@@ -591,97 +168,3 @@
     </div>
   </div>
 </section>
-
-<!-- ================= SERVICE & AWARDS ================= -->
-<section id="service">
-  <div class="wrap">
-    <div class="service-block">
-      <div class="kicker">Recognition</div>
-      <h2>Honors &amp; Awards</h2>
-      <img class="service-award-photo" src="images/AI_2024.jpg" alt="Best Graduate Student Presentation Award, AI SUSTEIN 2024">
-      <ul class="plain">
-        <li><span class="yr">10/2024</span> Best Graduate Student Presentation Award (1st place), AI SUSTEIN Annual Meeting</li>
-        <li><span class="yr">10/2024</span> Problems to Possibilities Fellowship, Team Leader, NDSU</li>
-        <li><span class="yr">09/2024</span> Robert W. and Phyllis Anderson Construction Management and Civil Engineering Graduate Scholarship, NDSU</li>
-        <li><span class="yr">08/2024</span> Mancur Olson Graduate Fellowship, Challey Institute for Global Innovation and Growth</li>
-        <li><span class="yr">04/2024</span> Pluralism Lab, Challey Institute for Global Innovation and Growth</li>
-        <li><span class="yr">10/2023</span> Problems to Possibilities Fellowship, Team Leader, NDSU</li>
-        <li><span class="yr">08/2023</span> Best Graduate Student Presentation Award, AI SUSTEIN Annual Meeting</li>
-        <li><span class="yr">01/2021</span> Graduated with Very Great Distinction, Addis Ababa Science and Technology University</li>
-        <li><span class="yr">09/2018</span> ERA Scholarship (M.S. admission), Addis Ababa Science and Technology University</li>
-        <li><span class="yr">09/2017</span> Female Full Scholarship (M.S. admission), Addis Ababa University</li>
-      </ul>
-    </div>
-
-    <div class="service-block">
-      <h2>Professional Service</h2>
-      <p class="muted service-role">Peer Reviewer, 2024–present</p>
-      <ul class="plain">
-        <li>Results in Engineering (Elsevier)</li>
-        <li>Engineering Applications of Artificial Intelligence (Elsevier)</li>
-        <li>The Journal of Supercomputing (Springer Nature)</li>
-        <li>Discover Artificial Intelligence (Springer Nature)</li>
-        <li>ASCE International Conference on Computing in Civil Engineering</li>
-      </ul>
-    </div>
-
-    <div class="service-block">
-      <h2>Professional Memberships</h2>
-      <ul class="plain">
-        <li>American Society of Civil Engineers (ASCE)</li>
-        <li>National Society of Professional Engineers (NSPE)</li>
-        <li>Society of Women Engineers (SWE)</li>
-        <li>American Society of Highway Engineers (ASHE), Georgia Section</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HERITAGE ================= -->
-<section id="heritage" class="cream">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Beyond Engineering</div>
-      <h2>My Ethiopian Heritage</h2>
-    </div>
-    <div class="heritage">
-      <figure>
-        <img src="images/ETC.jpg" alt="Preparing traditional Ethiopian coffee">
-        <figcaption>☕ Sharing my heritage through a traditional coffee ceremony (Buna), a symbol of hospitality, friendship, and togetherness.</figcaption>
-      </figure>
-      <div>
-        <p style="margin-top:0;">I am proud to share a little about my homeland, Ethiopia, a country of ancient history, deep faith, rich traditions, and remarkable achievements.</p>
-        <h3>Religious Heritage</h3>
-        <ul>
-          <li>Ethiopia was one of the first nations to adopt Christianity, in the 4th century.</li>
-          <li>The Orthodox Bible includes books not found in most Western Bibles, including the complete Book of Enoch, preserved in Ge'ez, one of Africa's oldest written languages.</li>
-          <li>Orthodox tradition holds that the Ark of the Covenant is kept in Axum.</li>
-          <li>The rock-hewn churches of Lalibela are among the world's most remarkable medieval Christian landmarks.</li>
-        </ul>
-        <h3>Historical and Cultural Heritage</h3>
-        <ul>
-          <li>Birthplace of Arabica coffee.</li>
-          <li>Victory over the Italian army at the Battle of Adwa (March 1, 1896) made the country a symbol of African independence.</li>
-          <li>A 13-month calendar, a New Year (Enkutatash) in September, and a 12-hour clock counted from around sunrise.</li>
-          <li>The Blue Nile (Abay) begins at Lake Tana.</li>
-          <li>Injera, a traditional flatbread often served with shiro, a chickpea stew, is the national staple.</li>
-          <li>Abebe Bikila won the 1960 Olympic marathon barefoot, becoming the first Black African Olympic gold medalist.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>&copy; 2026 Lemlem Abebaw Asaye</div>
-    <div>
-      <a href="mailto:lemlemabebawasayegetahun@gmail.com">Email</a>
-      <a href="https://scholar.google.com/citations?user=89G8cNwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="https://www.linkedin.com/in/lemlem-abebaw-asaye" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
-</body>
-</html>
