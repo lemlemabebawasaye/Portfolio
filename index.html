@@ -1,677 +1,558 @@
-<!DOCTYPE HTML>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Lemlem Abebaw Asaye</title>
-  <meta name="author" content="Lemlem Abebaw Asaye">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="stylesheet.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Header</title>
-    <style>
-        /* Styling for Header Section */
-        .header-section {
-            text-align: center; /* Ensures all content inside is centered */
-            padding: 40px 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemlem Abebaw Asaye, Ph.D. | Pipeline Safety Research</title>
+  <meta name="author" content="Lemlem Abebaw Asaye">
+  <meta name="description" content="Civil engineer and pipeline safety researcher. Spatial analysis, recurrent-event survival modeling, and explainable machine learning for U.S. pipeline incident records.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5b6675;
+      --line: #e3e7ec;
+      --bg: #ffffff;
+      --soft: #f5f7f9;
+      --accent: #b4561f;
+      --accent-soft: #fbeee5;
+      --navy: #17324d;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-        /* Center the Profile Image Container */
-        .profile-image {
-            width: 200px; /* Adjust size as needed */
-            height: 200px; /* Adjust size as needed */
-            border-radius: 50%; /* Makes the image circular */
-            overflow: hidden; /* Ensures the image stays within the circular shape */
-            border: 3px solid #ddd; /* Optional border */
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
-            margin: 0 auto; /* Centers the image horizontally */
-            display: flex; /* Enables flexbox for better alignment */
-            justify-content: center; /* Ensures the image stays centered */
-            align-items: center; /* Centers vertically */
-        }
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    nav .brand { font-weight: 700; color: var(--navy); letter-spacing: 0.2px; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); }
 
-        .profile-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Ensures the image fills the circle completely */
-            object-position: center; /* Centers the image inside the circle */
-        }
+    /* Hero */
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+    .hero .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: center; }
+    .photo {
+      width: 220px; height: 220px; border-radius: 50%;
+      object-fit: cover; object-position: center;
+      border: 4px solid #fff; box-shadow: 0 6px 24px rgba(23,50,77,0.15);
+    }
+    .hero h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 40px; line-height: 1.15; margin: 0 0 6px; color: var(--navy);
+    }
+    .hero .role { font-size: 18px; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
+    .hero p.lead { margin: 0 0 20px; color: var(--ink); max-width: 640px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--line); font-size: 14px; font-weight: 500; color: var(--navy);
+      background: #fff;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .email-note { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
 
-        /* Styling for Social Links */
-        .social-links a {
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: bold;
-            margin: 0 10px;
-        }
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    section.alt { background: var(--soft); }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 28px; color: var(--navy); margin: 0 0 24px;
+    }
+    h3 { font-size: 17px; margin: 0 0 6px; color: var(--ink); }
+    .muted { color: var(--muted); }
 
-        .social-links a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    /* Research focus cards */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+    }
+    .card .tag {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Timeline lists */
+    .entry { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .entry:first-of-type { border-top: none; }
+    .entry .when { color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    .entry ul { margin: 8px 0 0; padding-left: 18px; }
+    .entry li { margin: 3px 0; }
+
+    /* Publications */
+    .pub-group { margin-bottom: 34px; }
+    .pub-group h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 12px; }
+    .pub {
+      display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start;
+      padding: 14px 0; border-top: 1px solid var(--line);
+    }
+    .pub:first-of-type { border-top: none; }
+    .pub img { width: 110px; height: 78px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); }
+    .pub .title { font-weight: 600; color: var(--navy); }
+    .pub a.title:hover { color: var(--accent); }
+    .pub .authors { font-size: 14.5px; color: var(--muted); margin: 3px 0 0; }
+    .pub .venue { font-size: 14px; font-style: italic; color: var(--muted); }
+    .pub.key { background: var(--accent-soft); border-radius: 8px; padding: 14px; border-top: none; margin-top: 8px; }
+
+    /* Two column small lists */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .plain { list-style: none; padding: 0; margin: 0; }
+    .plain li { padding: 7px 0; border-top: 1px solid var(--line); }
+    .plain li:first-child { border-top: none; }
+    .plain .yr { color: var(--muted); font-weight: 500; display: inline-block; min-width: 72px; }
+
+    /* Heritage */
+    .heritage { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
+    .heritage img { width: 100%; height: 380px; object-fit: cover; border-radius: 12px; }
+    .heritage figcaption { font-size: 13.5px; color: var(--muted); font-style: italic; margin-top: 8px; }
+    .heritage ul { padding-left: 18px; margin: 6px 0 18px; }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 820px) {
+      nav ul { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+      .photo { margin: 0 auto; }
+      .links { justify-content: center; }
+      .cards, .grid2, .heritage { grid-template-columns: 1fr; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+      .pub { grid-template-columns: 1fr; }
+      .pub img { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="header-section">
-        <div class="container">
-            <div class="profile-image">
-                <img src="lemlem.jpg" alt="Profile Photo">
-            </div>
-            <h1 class="fw-bold">Lemlem Abebaw Asaye</h1>
-            <p class="email text-muted">
-                <em>lemlemabebawasayegetahun [at] gmail [dot] com</em>
-            </p>
-            <div class="social-links">
-                <a href="mailto:lemlemabebawasayegetahun@gmail.com">Email</a>
-                <a href="https://scholar.google.com/citations?user=89G8cNwAAAAJ&hl=en">Google Scholar</a>
-                <a href="https://github.com/lemlemabebawasaye/">GitHub</a>
-                <a href="https://www.linkedin.com/in/lemlem-abebaw-asaye">LinkedIn</a>
-            </div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Lemlem Abebaw Asaye</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#service">Service &amp; Awards</a></li>
+      <li><a href="#heritage">Heritage</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="photo" src="lemlem.jpg" alt="Lemlem Abebaw Asaye">
+    <div>
+      <h1>Lemlem Abebaw Asaye, Ph.D.</h1>
+      <p class="role">Civil Engineer &amp; Pipeline Safety Researcher</p>
+      <p class="lead">
+        I analyze U.S. pipeline incident records using spatial analysis, recurrent-event survival modeling,
+        and explainable machine learning to identify incident hotspots, estimate the timing of repeat incidents,
+        and predict emergency shutdown durations, supporting risk-based inspection, maintenance, and emergency planning.
+        I earned my Ph.D. in Civil Engineering at North Dakota State University, advised by
+        <a href="https://www.ndsu.edu/ccee/faculty_and_staff/faculty/huang/" target="_blank" rel="noopener">Dr. Ying Huang</a> and
+        <a href="https://et.charlotte.edu/people/chau-le/" target="_blank" rel="noopener">Dr. Chau Le</a>,
+        and I am currently a Transportation Engineer at NV5.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="mailto:lemlemabebawasayegetahun@gmail.com">Email</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=89G8cNwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/lemlem-abebaw-asaye" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/lemlemabebawasaye/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="email-note">lemlemabebawasayegetahun [at] gmail [dot] com</p>
+    </div>
+  </div>
+</header>
+
+<!-- Research -->
+<section id="research">
+  <div class="wrap">
+    <h2>Research Focus</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Where to inspect</span>
+        <h3>Incident hotspots</h3>
+        <p>Spatial analysis of pipeline incident concentrations along the network, and the pipeline and operating characteristics associated with them.</p>
+      </div>
+      <div class="card">
+        <span class="tag">What to maintain first</span>
+        <h3>Repeat incidents</h3>
+        <p>Recurrent-event survival modeling of the time between incidents on the same segment, to support maintenance prioritization.</p>
+      </div>
+      <div class="card">
+        <span class="tag">How long to prepare</span>
+        <h3>Shutdown duration</h3>
+        <p>Explainable machine learning to predict emergency shutdown duration categories and the factors that drive them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research projects -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Research Projects</h2>
+    <div class="entry">
+      <div class="when">06/2025 – Present</div>
+      <div>
+        <h3>Independent Pipeline Safety Research</h3>
+        <ul>
+          <li>Compiled a nationwide inventory of 18,872 reported hazardous liquid and natural gas pipeline incidents (1970–2025) from PHMSA records spanning several reporting formats.</li>
+          <li>Assembling pipeline installation and NOAA weather records to test hotspot, repeat-incident, and shutdown-duration methods across U.S. regions.</li>
+          <li>Published the 2026 recurrent-event survival study (Journal of Pipeline Systems Engineering and Practice).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">02/2023 – 06/2025</div>
+      <div>
+        <h3><a href="https://www.aisustein.com/" target="_blank" rel="noopener">AI SUSTEIN: Artificial Intelligence on Sustainable Energy Infrastructure Network</a></h3>
+        <div class="muted">National Science Foundation (Award OIA-2119691) · Graduate Researcher, North Dakota State University</div>
+        <ul>
+          <li>Applied spatial hotspot analysis to identify geographic concentrations of pipeline incidents and examine regional variations in risk.</li>
+          <li>Used survival analysis and recurrent-event modeling to investigate pipeline longevity and incident recurrence.</li>
+          <li>Applied machine learning and explainable AI to predict pipeline emergency shutdown durations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Professional Positions</h2>
+    <div class="entry">
+      <div class="when">06/2025 – Present</div>
+      <div>
+        <h3>Transportation Engineer, NV5</h3>
+        <div class="muted">New York, NY (since 06/2026) · Georgia (06/2025 – 06/2026)</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">01/2022 – 06/2025</div>
+      <div>
+        <h3>Graduate Research and Teaching Assistant, North Dakota State University</h3>
+        <div class="muted">Fargo, North Dakota · Teaching support: CME 200, CME 315, CME 380, CME 603, CE 483</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">09/2018 – 12/2021</div>
+      <div>
+        <h3>Lecturer, Unity University</h3>
+        <div class="muted">Addis Ababa, Ethiopia · Theory of Structure, Construction Materials, Engineering Drawings</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when">07/2016 – 12/2021</div>
+      <div>
+        <h3>Transportation Engineer, SEA Construction</h3>
+        <div class="muted">Addis Ababa, Ethiopia</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:36px;">
+      <div>
+        <h3 style="margin-bottom:10px;">Education</h3>
+        <ul class="plain">
+          <li>Ph.D. in Civil Engineering, North Dakota State University, USA</li>
+          <li>M.S. in Civil Engineering (Structural Engineering), Ethiopia</li>
+          <li>M.S. in Civil Engineering (Construction Technology and Management), Ethiopia</li>
+          <li>B.S. in Civil Engineering, Ethiopia</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px;">Licensure &amp; Skills</h3>
+        <ul class="plain">
+          <li>Engineer in Training (EIT), Certificate No. EI-41110</li>
+          <li>PE Transportation Exam passed (licensure in progress)</li>
+          <li><strong>Programming:</strong> Python, R</li>
+          <li><strong>Engineering &amp; GIS:</strong> ArcGIS Pro, Civil 3D, AutoCAD, MicroStation, OpenRoads Designer, AutoTURN, SAP2000, ETABS, Excel</li>
+          <li><strong>Project controls:</strong> Primavera P6, Microsoft Project</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <h2>Publications</h2>
+
+    <div class="pub-group">
+      <h3>Pipeline Safety · Journal Articles</h3>
+
+      <div class="pub key">
+        <img src="images/Hot.jpg" alt="">
+        <div>
+          <a class="title" href="https://doi.org/10.1061/JPSEA2.PSENG-1894" target="_blank" rel="noopener">Identifying Hotspots in Natural Gas and Oil Pipeline Networks and Understanding Incident Risk Factors: An Integrated Spatial Analysis and Machine Learning Approach</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Ying Huang, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">Journal of Pipeline Systems Engineering and Practice, 2025</div>
         </div>
-    </header>
+      </div>
+
+      <div class="pub key">
+        <img src="images/USA.png" alt="">
+        <div>
+          <a class="title" href="https://doi.org/10.1061/JPSEA2.PSENG-2034" target="_blank" rel="noopener">Spatial and Recurrent Event Survival Analysis of Oil Pipeline Incident Hotspots and Regional Longevity Patterns</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Harun Pirim, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">Journal of Pipeline Systems Engineering and Practice, 2026</div>
+        </div>
+      </div>
+
+      <div class="pub key">
+        <img src="images/Shutdown.PNG" alt="">
+        <div>
+          <a class="title" href="https://www.mdpi.com/2227-9717/13/2/445" target="_blank" rel="noopener">Predicting and Understanding Emergency Shutdown Durations Level of Pipeline Incidents Using Machine Learning Models and Explainable AI</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">Processes, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub key">
+        <img src="images/ARM_Journal.PNG" alt="">
+        <div>
+          <a class="title" href="https://doi.org/10.1061/JPCFEV.CFENG-4737" target="_blank" rel="noopener">Insights into the Interactions of Pipeline Risk Factors and Consequences Using Association Rule Mining</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">Journal of Performance of Constructed Facilities, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Buffers.jpg" alt="">
+        <div>
+          <a class="title" href="https://ascelibrary.org/doi/abs/10.1061/JPSEA2.PSENG-2006" target="_blank" rel="noopener">Identification of High-Risk Zones in Natural Gas Pipeline Networks Using Hotspot Detection and Spatial Analysis</a>
+          <p class="authors">Yasir Mahmood, <strong>Lemlem Asaye</strong>, Nof Yasir, L. Xu, Nita Yodo, Ying Huang</p>
+          <div class="venue">Journal of Pipeline Systems Engineering and Practice, 2026</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/NLP.jpg" alt="">
+        <div>
+          <a class="title" href="https://www.proquest.com/openview/789625988736118952850b7eed8ffed2/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener">A Data-Driven Framework for Risk Assessment and Longevity Enhancement of Aging Pipeline Infrastructure</a>
+          <p class="authors"><strong>Lemlem Asaye</strong></p>
+          <div class="venue">Ph.D. Dissertation, North Dakota State University, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <h3>Pipeline Safety · Conference Papers</h3>
+
+      <div class="pub">
+        <img src="images/Survival.png" alt="">
+        <div>
+          <span class="title">Survival Analysis for Pipeline Longevity and Maintenance Optimization</span>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Harun Pirim, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">ASCE Computing in Civil Engineering 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Region.png" alt="">
+        <div>
+          <span class="title">Regional Variations in Pipeline Longevity: Insights from a Spatial and Survival Analysis Approach</span>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, Harun Pirim, Tuyen Le</p>
+          <div class="venue">CSCE Construction Specialty &amp; CRC Conference, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Hot.jpg" alt="">
+        <div>
+          <a class="title" href="https://ascelibrary.org/doi/abs/10.1061/9780784486139.025" target="_blank" rel="noopener">Temporal and Spatial Dynamics of Pipeline Incident Frequencies and Causes: Implications for Risk Management</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">ASCE Computing in Civil Engineering 2024</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Insight_conf.png" alt="">
+        <div>
+          <a class="title" href="https://ascelibrary.org/doi/abs/10.1061/9780784485248.092" target="_blank" rel="noopener">Insights from Applying Association Rule Mining to Pipeline Incident Report Data</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Muhammad Ali Moriyani, Chau Le, Trung Q. Le, Om Prakash Yadav</p>
+          <div class="venue">ASCE Computing in Civil Engineering 2023</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <h3>Other Publications</h3>
+
+      <div class="pub">
+        <img src="images/Bid.jpg" alt="">
+        <div>
+          <a class="title" href="https://ascelibrary.org/doi/epdf/10.1061/JMENEA.MEENG-5514" target="_blank" rel="noopener">Detecting Red-Flag Bidding Patterns in Low-Bid Procurement for Highway Projects with Pattern Mining</a>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Muhammad Ali Moriyani, Chau Le, Tuyen Le</p>
+          <div class="venue">ASCE Journal of Management in Engineering, 2024</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Network.jpg" alt="">
+        <div>
+          <a class="title" href="https://ascelibrary.org/doi/full/10.1061/JMENEA.MEENG-5506" target="_blank" rel="noopener">Network Theory–Based Approach to Data-Driven Assessment of Bidding Competition in Highway Construction</a>
+          <p class="authors">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Chau Le, Tuyen Le</p>
+          <div class="venue">ASCE Journal of Management in Engineering, 2024</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/NLP.jpg" alt="">
+        <div>
+          <a class="title" href="https://www.sciencedirect.com/science/article/pii/S2772741625000547" target="_blank" rel="noopener">Natural Language Processing for Disaster-Resilient Infrastructure: Research Focus and Future Opportunities</a>
+          <p class="authors">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Chau Le, Trung Le, Harun Pirim, Om Prakash Yadav, Tuyen Le</p>
+          <div class="venue">Resilient Cities and Structures, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Pullout.jpg" alt="">
+        <div>
+          <span class="title">Role of Coarse Aggregate Sizes in Evaluating the Bond-Slip Mechanism of Reinforced Concrete</span>
+          <p class="authors"><strong>Lemlem Asaye</strong>, Wajahat Sammer Ansari, Esayas Gebreyouhannes, Zahoor Hussain, Ahsan Naseem</p>
+          <div class="venue">Construction and Building Materials, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Soil.png" alt="">
+        <div>
+          <a class="title" href="https://link.springer.com/article/10.1007/s12517-025-12246-w" target="_blank" rel="noopener">Experimental Study on the Effect of Stress and Water Content on Resilient Modulus of Unsaturated Subgrade Soil: Implications for Pavement Design</a>
+          <p class="authors">Mulugeta Damtew Amare, Tompai Zoltan, <strong>Lemlem Asaye</strong>, Yasir Mahmood</p>
+          <div class="venue">Arabian Journal of Geosciences, 2025</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/CRC2026.jpg" alt="">
+        <div>
+          <a class="title" href="https://cisummit-crc.asce.org/home" target="_blank" rel="noopener">Equity in Transportation Infrastructure Funding: A Geospatial Analysis of Resource Distribution in Charlotte’s Neighborhoods</a>
+          <p class="authors">Chau Le, Tung Le, <strong>Lemlem Abebaw Asaye</strong>, Trung Tran</p>
+          <div class="venue">Construction Research Congress 2026</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/NLP.jpg" alt="">
+        <div>
+          <a class="title" href="https://link.springer.com/chapter/10.1007/978-981-97-1972-3_165" target="_blank" rel="noopener">Natural Language Processing for Infrastructure Resilience to Natural Disasters: A Scientometric Review</a>
+          <p class="authors">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Chau Le, Tuyen Le, Trung Le</p>
+          <div class="venue">CIGOS 2024 (Springer)</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <img src="images/Fly.png" alt="">
+        <div>
+          <a class="title" href="https://medwelljournals.com/abstract/?doi=jeasci.2020.2977.2989" target="_blank" rel="noopener">Effect of Ambo Stone as Coarse Aggregate and Fly Ash on Concrete Properties</a>
+          <p class="authors"><strong>Lemlem Abebaw</strong>, P.M. Shanmuga Vadivu</p>
+          <div class="venue">Journal of Engineering and Applied Sciences, 2020</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service & Awards -->
+<section id="service">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2>Honors &amp; Awards</h2>
+        <img src="images/AI_2024.jpg" alt="Best Graduate Student Presentation Award, AI SUSTEIN 2024" style="width:100%; max-height:320px; object-fit:cover; border-radius:12px; margin-bottom:16px;">
+        <ul class="plain">
+          <li><span class="yr">10/2024</span> Best Graduate Student Presentation Award (1st place), AI SUSTEIN Annual Meeting</li>
+          <li><span class="yr">10/2024</span> Problems to Possibilities Fellowship, Team Leader, NDSU</li>
+          <li><span class="yr">09/2024</span> Robert W. and Phyllis Anderson Construction Management and Civil Engineering Graduate Scholarship, NDSU</li>
+          <li><span class="yr">08/2024</span> Mancur Olson Graduate Fellowship, Challey Institute for Global Innovation and Growth</li>
+          <li><span class="yr">04/2024</span> Pluralism Lab, Challey Institute for Global Innovation and Growth</li>
+          <li><span class="yr">10/2023</span> Problems to Possibilities Fellowship, Team Leader, NDSU</li>
+          <li><span class="yr">08/2023</span> Best Graduate Student Presentation Award, AI SUSTEIN Annual Meeting</li>
+          <li><span class="yr">01/2021</span> Graduated with Very Great Distinction, Addis Ababa Science and Technology University</li>
+          <li><span class="yr">09/2018</span> ERA Scholarship (M.S. admission), Addis Ababa Science and Technology University</li>
+          <li><span class="yr">09/2017</span> Female Full Scholarship (M.S. admission), Addis Ababa University</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Professional Service</h2>
+        <p class="muted" style="margin-top:-12px;">Peer reviewer, 2024 – present (22 reviews)</p>
+        <ul class="plain">
+          <li>Results in Engineering (Elsevier)</li>
+          <li>Engineering Applications of Artificial Intelligence (Elsevier)</li>
+          <li>The Journal of Supercomputing (Springer Nature)</li>
+          <li>Discover Artificial Intelligence (Springer Nature)</li>
+          <li>ASCE International Conference on Computing in Civil Engineering</li>
+        </ul>
+        <h3 style="margin:28px 0 10px;">Professional Memberships</h3>
+        <ul class="plain">
+          <li>American Society of Civil Engineers (ASCE)</li>
+          <li>National Society of Professional Engineers (NSPE)</li>
+          <li>Society of Women Engineers (SWE)</li>
+          <li>American Society of Highway Engineers (ASHE), Georgia Section</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Heritage -->
+<section id="heritage" class="alt">
+  <div class="wrap">
+    <h2>Beyond Engineering: My Ethiopian Heritage</h2>
+    <div class="heritage">
+      <figure style="margin:0;">
+        <img src="images/ETC.jpg" alt="Preparing traditional Ethiopian coffee">
+        <figcaption>☕ Sharing my Ethiopian heritage through a traditional coffee ceremony (Buna), a symbol of hospitality, friendship, and togetherness.</figcaption>
+      </figure>
+      <div>
+        <p style="margin-top:0;">I am proud to share a little about my homeland, Ethiopia, a country of ancient history, deep faith, rich traditions, and remarkable achievements.</p>
+        <h3>Religious Heritage</h3>
+        <ul>
+          <li>Ethiopia was one of the first nations to adopt Christianity, in the 4th century.</li>
+          <li>Ethiopia preserved the complete Book of Enoch in the ancient Ge'ez language.</li>
+          <li>The rock-hewn churches of Lalibela are among the world's most remarkable medieval Christian landmarks.</li>
+          <li>According to Ethiopian Orthodox tradition, the Ark of the Covenant is kept in Axum.</li>
+        </ul>
+        <h3>Historical and Cultural Heritage</h3>
+        <ul>
+          <li>Ethiopia is the birthplace of Arabica coffee, known for its traditional coffee ceremony.</li>
+          <li>Ethiopia defeated the Italian army at the Battle of Adwa on March 1, 1896, becoming a symbol of African independence.</li>
+          <li>Ethiopia has its own calendar with 13 months and celebrates its New Year, Enkutatash, in September.</li>
+          <li>The Blue Nile (Abay) originates at Lake Tana in Ethiopia.</li>
+          <li>Abebe Bikila won the 1960 Olympic marathon barefoot, becoming the first Black African Olympic gold medalist.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">&copy; 2026 Lemlem Abebaw Asaye</div>
+</footer>
 
 </body>
 </html>
-
- 
-<!-- About Section -->
-<section id="home" class="about-section py-5">
-  <div class="container">
-    <h2 class="fw-bold border-bottom pb-2">About</h2>
-    <p>
-	  I hold a Ph.D. from North Dakota State University, specializing in AI-based data analytics for critical infrastructure resilience.
-	  My doctoral research, supervised by <a href="https://et.charlotte.edu/people/chau-le/" target="_blank" rel="noopener">Dr. Chau Le</a>.
-	  and
-	  <a href="https://www.ndsu.edu/ccee/faculty_and_staff/faculty/huang/" target="_blank" rel="noopener">Dr. Ying Huang</a>
-	  focused on AI-driven approaches to enhance infrastructure performance and sustainability and has been published in leading journals and conferences.
-	  I also hold dual master’s degrees in Structural Engineering and Construction Technology and Management, and have extensive experience in roadway design, traffic safety, structural design,
-	  cost estimation, project scheduling, bidding, and risk assessment.
-    </p>
-  </div>
-</section>
-
-
- <!-- Education -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Education</h2>
-	   <ul>
-            <li>Doctor of Philosophy in Civil Engineering, USA</li>
-	    <li>Masters of Science in Civil Engineering (Structural Engineering), Ethiopia</li>
-	    <li>Master of Science in Civil Engineering (Construction Technology and Management), Ethiopia</li>
-	    <li>Bachelor of Science Degree in Civil Engineering, Ethiopia</li>
-</ul>
-    </div>
-	  
- <!-- Research -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Research Areas</h2>
-	    <ul>
-            <li>Resilience and Health Monitoring of Critical Infrastructure</li>
-	    <li>Cost Estimation and Optimization in Construction</li>
-	    <li>Advanced Data Analytics for Construction</li>
-	    <li>Sustainable Construction Techniques</li>
-	    <li>Artificial Intelligence Applications in Construction</li>
-</ul>
-    </div>
-
-<!-- Professional Positions -->
-<section id="professional-positions" class="section">
-  <div class="container">
-    <h2 class="section-title">Professional Positions</h2>
-    <ul>
-      <li>01/2022 – Present &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Graduate Research and Teaching Assistant, North Dakota State University, Fargo, North Dakota</li> 
-      <li>09/2018 – 12/2021 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lecturer, Unity University, Addis Ababa, Ethiopia</li> 
-      <li>07/2016 – 12/2021 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Senior Civil Engineer, SEA Construction, Addis Ababa, Ethiopia</li> 
-    </ul>
-  </div>
-</section>
-
-<!-- Honors & Awards -->
-<section id="honors-awards" class="section">
-  <div class="container">
-    <h2 class="section-title">Honors & Awards</h2> <!-- Ensuring same style as "Professional Positions" -->
-    <div class="row align-items-center">
-      <div class="col-md-4 text-center">
-        <img src="images/AI_2024.jpg" alt="AI_2024" class="img-fluid rounded shadow">
-      </div>
-      <div class="col-md-8">
-        <ul class="list-unstyled">
-          <li><span class="date">10/2024,</span> <span class="award">Best Graduate Student Presentation Award (1st place) – AI SUSTEIN Annual Meeting</span></li>
-          <li><span class="date">10/2024,</span> <span class="award">Problems to Possibilities Fellowship, Team Leader – North Dakota State University</span></li>
-          <li><span class="date">09/2024,</span> <span class="award">Robert W. and Phyllis Anderson Construction Management and Civil Engineering Graduate Scholarship – North Dakota State University</span></li>
-          <li><span class="date">08/2024,</span> <span class="award">Mancur Olson Graduate Fellowship – Challey Institute for Global Innovation and Growth</span></li>
-          <li><span class="date">04/2024,</span> <span class="award">Pluralism Lab – Challey Institute for Global Innovation and Growth</span></li>
-          <li><span class="date">10/2023,</span> <span class="award">Problems to Possibilities Fellowship, Team Leader – North Dakota State University</span></li>
-          <li><span class="date">08/2023,</span> <span class="award">Best Graduate Student Presentation Award – AI SUSTEIN Annual Meeting</span></li>
-          <li><span class="date">01/2021,</span> <span class="award">Very Great Distinction Graduate – Addis Ababa Science and Technology University</span></li>
-          <li><span class="date">09/2018,</span> <span class="award">ERA Scholarship – Awarded for MSc admission in Construction Technology and Management – Addis Ababa Science and Technology University</span></li>
-          <li><span class="date">09/2017,</span> <span class="award">Female Full Scholarship – Granted for MSc admission in Structural Engineering – Addis Ababa University.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  /* Ensuring the same font size and alignment for both section titles */
-  .section-title {
-    font-size: 28px; /* Matches both headers */
-    font-weight: bold;
-    text-align: left; /* Ensures the headers are aligned properly */
-    margin-bottom: 15px;
-  }
-
-  /* Ensuring consistency in list alignment */
-  ul.list-unstyled li {
-    display: flex;
-    align-items: flex-start;
-  }
-
-  .date {
-    font-weight: bold;
-    min-width: 80px; /* Adjust width as needed */
-    text-align: right;
-    margin-right: 10px; /* Space between date and award */
-  }
-
-  .award {
-    flex: 1; /* Allows the award text to take the remaining space */
-  }
-</style>
-
-	  <!-- Licenses -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>License</h2>
-	    <ul>
-	    <li>Engineering in Training Certificate (EI-41110 EIT Certificate)</li> 
-
-</ul>
-    </div> 
-</section>
- <!-- Licenses -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Software and Programming</h2>
-	    <ul>
-	      <li><strong>🛠 Design & Engineering Software:</strong> Civil 3D, AutoCAD, MicroStation, InRoads, OpenBridge, HY8, Revit, ArchiCAD, SAP2000, ETABS, STAAD.Pro, RISA 3D, MathCAD, ArcGIS Pro, PTV Vissim</li>
-	      <li><strong>📅 Project Controls & Estimation Tools:</strong> Primavera P6, Microsoft Project, Oracle Primavera Cloud, Deltek Acumen Fuse, EcoSys, Procore, Deltek Cobra, Oracle ERP, Excel (Advanced), Aconex, SharePoint, On-Screen Takeoff, Bluebeam Revu, Documentum</li>
-	      <li><strong>📊 Data Analysis & Programming Tools:</strong> Power BI, Tableau, Python, R-Studio, SAS, SPSS</li>
-</ul>
-    </div> 
-</section>	    
-	  
-  <!-- Project -->
-  <section id="Projects" class="section">
-    <div class="container">
-      <h2>Project</h2>
-      <p>
-        <a href="https://www.aisustein.com/">Artificial Intelligence on Sustainable Energy Infrastructure Network</a>
-      </p>    
-      <p>National Science Foundation Funded Program</p>
-      <ul>
-        <li>Designed and implemented advanced AI models to optimize energy efficiency and enhance resilience within infrastructure networks</li>
-        <li>Led the integration of data-driven methodologies to identify optimization opportunities and improve system performance</li>
-        <li>Conducted comprehensive data collection, preprocessing, and model training, followed by detailed analysis to support project objectives and inform decision-making</li>
-      </ul>
-    </div>
-  </section>
-	  
-  <!-- Publications Section -->
-<section id="publications" class="py-5">
-  <div class="container">
-    <h2 class="fw-bold border-bottom pb-2">Publications</h2>
-    <p class="text-muted">Representative papers are <span class="highlight">highlighted</span>.</p>
-    <div class="row">
-
-      <!-- Predicting and Understanding Emergency Shutdown Durations -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Shutdown.PNG" class="img-thumbnail me-3" width="150" alt="Shutdown">
-        <div>
-          <h5>
-            <a href="https://www.mdpi.com/2227-9717/13/2/445" class="text-primary fw-bold">
-              Predicting and Understanding Emergency Shutdown Durations Level of Pipeline Incidents Using Machine Learning Models and Explainable AI
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, and Tuyen Le</p>
-        </div>
-      </div>
-
-      <!-- Insights into the Interactions of Pipeline Risk Factors -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/ARM_Journal.PNG" class="img-thumbnail me-3" width="150" alt="ARM Journal">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/JPCFEV.CFENG-4737" class="text-primary fw-bold">
-              Insights into the Interactions of Pipeline Risk Factors and Consequences Using Association Rule Mining
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, and Tuyen Le</p>
-        </div>
-      </div>
-
-      <!-- Role of Coarse Aggregate Sizes in Evaluating the Bond-Slip Mechanism -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Pullout.jpg" class="img-thumbnail me-3" width="150" alt="Pullout">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/JPCFEV.CFENG-4737" class="text-primary fw-bold">
-              Role of Coarse Aggregate Sizes in Evaluating the Bond-Slip Mechanism of Reinforced Concrete
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Wajahat Sammer Ansari, Esayas Gebreyouhannes, Zahoor Hussain, Ahsan Naseem</p>
-        </div>
-      </div>
-
-      
-      <!-- NLP for Infrastructure Resilience -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/NLP.jpg" class="img-thumbnail me-3" width="150" alt="NLP for Infrastructure">
-        <div>
-          <h5>
-            <a href="https://link.springer.com/chapter/10.1007/978-981-97-1972-3_165" class="text-primary fw-bold">
-              Natural Language Processing for Infrastructure Resilience to Natural Disasters: A Scientometric Review
-            </a>
-          </h5>
-          <p class="mb-1">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Chau Le, Tuyen Le, Trung Le</p>
-          <p class="text-muted"><em>Springer, 2025</em></p>
-        </div>
-      </div>
-
-      <!-- Red-flag bidding patterns -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Bid.jpg" class="img-thumbnail me-3" width="150" alt="Bidding Patterns">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/epdf/10.1061/JMENEA.MEENG-5514" class="text-primary fw-bold">
-              Detecting Red-Flag Bidding Patterns in Low-Bid Procurement for Highway Projects with Pattern Mining
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Muhammad Ali Moriyani, Chau Le, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Journal of Management in Engineering, 2023</em></p>
-        </div>
-      </div>
-
-      <!-- Network Theory Bidding -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Network.jpg" class="img-thumbnail me-3" width="150" alt="Network Theory">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/full/10.1061/JMENEA.MEENG-5506" class="text-primary fw-bold">
-              Network Theory–Based Approach to Data-Driven Assessment of Bidding Competition in Highway Construction
-            </a>
-          </h5>
-          <p class="mb-1">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Chau Le, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Journal of Management in Engineering, 2023</em></p>
-        </div>
-      </div>
-
-      <!-- Association Rule Mining for Pipeline Incidents -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Insight_conf.png" class="img-thumbnail me-3" width="150" alt="Pipeline Incidents">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/9780784485248.092" class="text-primary fw-bold">
-              Insights from Applying Association Rule Mining to Pipeline Incident Report Data
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Muhammad Ali Moriyani, Chau Le, Trung Q. Le, Om Prakash Yadav</p>
-          <p class="text-muted"><em>ASCE Computing in Civil Engineering, 2024</em></p>
-        </div>
-      </div>
-
-      <!-- Fly Ash Concrete -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Fly.png" class="img-thumbnail me-3" width="150" alt="Fly Ash Concrete">
-        <div>
-          <h5>
-            <a href="https://medwelljournals.com/abstract/?doi=jeasci.2020.2977.2989" class="text-primary fw-bold">
-              Effect of Ambo Stone as Coarse Aggregate and Fly Ash on Concrete Properties
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Abebaw</strong>, P.M. Shanmuga Vadivu</p>
-          <p class="text-muted"><em>Journal of Engineering and Applied Sciences, 2020</em></p>
-        </div>
-      </div>
-
-      <!-- Survival Analysis for Pipeline Longevity -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Survival.png" class="img-thumbnail me-3" width="150" alt="Pipeline Longevity">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/9780784485248.092" class="text-primary fw-bold">
-              Survival Analysis for Pipeline Longevity and Maintenance Optimization
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Computing in Civil Engineering, 2025</em></p>
-        </div>
-      </div>
-	    
-      <!-- Region -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Region.png" class="img-thumbnail me-3" width="150" alt="Pipeline Longevity">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/9780784485248.092" class="text-primary fw-bold">
-              Regional Variations In Pipeline Longevity: Insights From A Spatial And Survival Analysis Approach
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>CSCE Construction Specialty & CRC Conference, 2025</em></p>
-        </div>
-      </div>
-	    
-      <!-- Identifying Hotspots in Pipeline Networks -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Hot.jpg" class="img-thumbnail me-3" width="150" alt="Pipeline Hotspots">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/JPSEA2.PSENG-1894">
-              Identifying Hotspots in Natural Gas and Oil Pipeline Networks and Understanding Incident Risk Factors: 
-		    An Integrated Spatial Analysis and Machine Learning Approach
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Journal of Pipeline Systems Engineering, 2025</em></p>
-        </div>
-      </div>
-
-
-	  <!-- Identifying Hotspots in Pipeline Networks -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Hot.jpg" class="img-thumbnail me-3" width="150" alt="Pipeline Hotspots">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/9780784486139.025">
-              Temporal and Spatial Dynamics of Pipeline Incident Frequencies and Causes: Implications for Risk Management
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Journal of Pipeline Systems Engineering, 2025</em></p>
-        </div>
-      </div>
-
-		
-      <!-- USA -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/USA.png" class="img-thumbnail me-3" width="150" alt="Pipeline Hotspots">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/9780784485248.092" class="text-primary fw-bold">
-              Regional Variations and Recurrent Failures in Pipeline Longevity: A Survival Analysis Approach 
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang, Trung Q. Le, Om Prakash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>ASCE Journal of Pipeline Systems Engineering, 2025</em></p>
-        </div>
-      </div>
-
-      <!-- Soil -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Soil.png" class="img-thumbnail me-3" width="150" alt="Pipeline Hotspots">
-        <div>
-          <h5>
-            <a href="https://link.springer.com/article/10.1007/s12517-025-12246-w?utm_source=rct_congratemailt&utm_medium=email&utm_campaign=oa_20250327&utm_content=10.1007/s12517-025-12246-w" class="text-primary fw-bold">
-              Experimental Study on the Effect of Stress and Water Content on Resilient Modulus of Unsaturated Subgrade Soil: Implications for Pavement Design
-            </a>
-          </h5>
-          <p class="mb-1"> Mulugeta Damtew Amare, Tompai Zoltan, <strong>Lemlem Asaye</strong>, Yasir Mahmood</p>
-          <p class="text-muted"><em>Arabian Journal of Geosciences, 2025</em></p>
-        </div>
-      </div>
-	    
-	    
-      <!-- NLP for Disaster-Resilient Infrastructure -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/NLP.jpg" class="img-thumbnail me-3" width="150" alt="NLP for Disaster Resilience">
-        <div>
-          <h5>
-            <a href="https://www.sciencedirect.com/science/article/pii/S2772741625000547">
-              Natural Language Processing for Disaster-Resilient Infrastructure: Research Focus and Future Opportunities
-            </a>
-          </h5>
-          <p class="mb-1">Muhammad Ali Moriyani, <strong>Lemlem Asaye</strong>, Trung Le, Harun Pirim, Om Parkash Yadav, Tuyen Le</p>
-          <p class="text-muted"><em>Resilient Cities and Structures, 2025</em></p>
-        </div>
-      </div>
-
-		<!-- CRC 2026 -->
-		<div class="col-12 mb-4 d-flex">
-		  <img src="images/CRC2026.jpg" class="img-thumbnail me-3" width="150" alt="CRC 2026">
-		  <div>
-		    <h5>
-		      <a href="https://cisummit-crc.asce.org/home" target="_blank">
-		        Equity in Transportation Infrastructure Funding: A Geospatial Analysis of Resource Distribution in Charlotte’s Neighborhoods
-		      </a>
-		    </h5>
-		    <p class="mb-1">
-		      Chau Le, Tung Le, <strong>Lemlem Abebaw Asaye</strong>, Trung Tran
-		    </p>
-		    <p class="text-muted"><em>Construction Research Congress 2026</em></p>
-		  </div>
-		</div>
-
-
-	  <!-- NLP for Disaster-Resilient Infrastructure -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/NLP.jpg" class="img-thumbnail me-3" width="150" alt="NLP for Disaster Resilience">
-        <div>
-          <h5>
-            <a href="https://www.proquest.com/openview/789625988736118952850b7eed8ffed2/1?pq-origsite=gscholar&cbl=18750&diss=y">
-              A Data-Driven Framework for Risk Assessment and Longevity Enhancement of Aging Pipeline Infrastructure
-            </a>
-          </h5>
-          <p class="mb-1"><strong>Lemlem Asaye</strong>, Chau Le, Ying Huang</p>
-          <p class="text-muted"><em>Resilient Cities and Structures, 2025</em></p>
-        </div>
-      </div>
-
-		
-      <!-- Identification of Elevated-Risk Zones in Natural Gas Pipeline Networks Using Hotspot Detection and Spatial Analysis -->
-      <div class="col-12 mb-4 d-flex">
-        <img src="images/Buffers.jpg" class="img-thumbnail me-3" width="150" alt="NLP for Disaster Resilience">
-        <div>
-          <h5>
-            <a href="https://ascelibrary.org/doi/abs/10.1061/JPSEA2.PSENG-2006">
-              Identification of High-Risk Zones in Natural Gas Pipeline Networks Using Hotspot Detection and Spatial Analysis
-            </a>
-          </h5>
-          <p class="mb-1">Yasir Mahmood, Ying Huang, <strong>Lemlem Asaye</strong>, Nof Yasir, Nita Yodo</p>
-          <p class="text-muted"><em>Journal of Pipeline Systems Engineering and Practice, 2025</em></p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-	 <!-- Courses Taught -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Teaching</h2>
-	    <ul>
-	    <p>09/2018 – 12/2021 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lecturer, Unity University, Addis Ababa, Ethiopia</p>
-            <li>Theory of Structure</li>
-	    <li>Construction Materials</li>
-	    <li>Engineering Drawings</li>
-		    
-	    <p>01/2022 – Present &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Teaching Assistant, North Dakota State University, Fargo, ND</p>
-	    <li>CME 200 Construction Documents and Codes</li>
-	    <li>CME 315 Specifications and Contracts</li>
-	    <li>CME 380 Construction Estimating: Quantities and Costs</li>
-	    <li>CME 603 Scheduling and Project Control</li>
-	    <li>CE 483 Contracts and Specifications</li>	    
-
-</ul>
-    </div> 
-</section>	
-
-
-	   <!-- Volunteer Work -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Volunteer Work</h2>
-	    <ul>
-	    03/2024 – Present&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Journal Reviewer 
-         <li>Results in Engineering (Elsevier)</li> 
-	 <li> The Journal of Supercomputing (Springer Nature)</li>
-	 <li>International Conference on Computing in Civil Engineering (ASCE)</li>
-	 <li>Discover Artificial Intelligence (Springer Nature)</li>
-
-</ul>
-    </div> 
-</section>		  
-
-	  <!-- Professional Memberships -->
-  <section id="publications" class="section">
-    <div class="container">
-      <h2>Professional Memberships</h2>
-	    <ul class="list-unstyled">
-        <li><a href="#" class="text-primary">American Society of Civil Engineers</a></li>
-        <li><a href="#" class="text-primary">National Society of Professional Engineers</a></li>  
-        <li><a href="#" class="text-primary">Society of Women Engineers</a></li>    
-
-</ul>
-    </div> 
-</section>
-
-
-<!-- Ethiopian Heritage Section -->
-<section id="ethiopian-heritage" class="py-5">
-  <div class="container">
-
-    <h2 class="fw-bold border-bottom pb-2">
-      Beyond Engineering: My Ethiopian Heritage
-    </h2>
-
-    <p class="mt-3">
-      I am proud to share
-      a little about my homeland, Ethiopia — a country of
-      ancient history, deep faith, rich traditions, and
-      remarkable achievements.
-    </p>
-
-    <h3 class="fw-bold mt-4">1. Religious Heritage</h3>
-    <ul>
-      <li>Ethiopia was one of the first nations to adopt
-          Christianity in the 4th century.</li>
-
-      <li>Ethiopia preserved the complete Book of Enoch
-          in the ancient Ge'ez language.</li>
-
-      <li>The Ethiopian Orthodox Bible includes sacred
-          books not found in most Western Bibles.</li>
-
-      <li>According to Ethiopian Orthodox tradition,
-          the Ark of the Covenant is kept in Axum.</li>
-
-      <li>The rock-hewn churches of Lalibela are among
-          the world's most remarkable medieval Christian
-          landmarks.</li>
-
-      <li>Ethiopia preserves the ancient Ge'ez language
-          and writing system, one of Africa's oldest
-          written traditions.</li>
-    </ul>
-
-    <h3 class="fw-bold mt-4">
-      2. Historical and Cultural Heritage
-    </h3>
-
-    <div class="row align-items-start mt-3">
-
-
-	<!-- Coffee Ceremony Photo -->
-	<div class="col-md-4 mb-4 text-center">
-	  <img
-  src="images/ETC.jpg"
-  alt="Preparing traditional Ethiopian coffee"
-  class="img-fluid rounded shadow"
-  style="
-    width: 100%;
-    max-width: 350px;
-    height: 450px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    margin: auto;
-  "
->
-
-	  <p class="text-muted mt-2"
-	     style="font-size:14px; font-style:italic;">
-	    ☕ Sharing my Ethiopian heritage through
-	    a traditional coffee ceremony (Buna),
-	    a symbol of hospitality, friendship,
-	    and togetherness.
-	  </p>
-	</div>
-
-
-      <!-- Historical and Cultural Facts -->
-      <div class="col-md-8">
-        <ul>
-          <li>Ethiopia is the birthplace of Arabica coffee,
-              known for its traditional coffee ceremony.</li>
-
-          <li>Ethiopia defeated the Italian army at the
-              Battle of Adwa on March 1, 1896, becoming
-              a symbol of African independence.</li>
-
-          <li>Ethiopia has its own calendar with 13 months
-              and celebrates its New Year, Enkutatash,
-              in September.</li>
-
-          <li>Ethiopia has a unique timekeeping system,
-              with the 12-hour clock starting around
-              sunrise.</li>
-          
-		<li>Ethiopia is the birthplace of the Blue Nile (Abay), which originates at Lake Tana. Nile is one of the world's longest rivers and is famous for flowing from south to north.</li>
-		
-		<li>Ethiopia’s staple food is injera, a traditional flatbread often enjoyed with shiro, a delicious chickpea stew.</li>
-
-          <li>Ethiopia is famous for its world-class
-              long-distance runners, including Abebe Bikila,
-              who won the 1960 Olympic marathon barefoot
-              and became the first Black African Olympic
-              gold medalist.</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-<!-- End Ethiopian Heritage Section -->
-
-
-<!-- Footer -->
-<footer class="footer">
-    <div class="container">
-        <p>&copy; 2026 Lemlem Abebaw Asaye. All rights reserved.</p>
-    </div>
-</footer>
-
-<style>
-  .footer {
-      text-align: center; /* Centers the text */
-      padding: 20px 0; /* Adds space above and below */
-      background-color: #f89d2c; /* Updated background color */
-      font-size: 16px; /* Optional: Adjusts font size */
-      font-weight: bold; /* Optional: Makes the text slightly bolder */
-  }
-</style>
-
-
